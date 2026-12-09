@@ -100,9 +100,12 @@ export function speak(text, { onStart, onEnd, force = false, parts } = {}) {
   if ((!force && (!state.voice || !state.sound)) || !text) return false;
   stopSpeech();
   // Telugu: play the recorded clips when every part of the line has one; anything else falls back to English
-  const clips = teMap && (parts || [text]).map((p) => teMap.get(norm(p)));
-  if (clips?.length && clips.every(Boolean)) { playClips(clips, onStart, onEnd); return true; }
-  if (!('speechSynthesis' in window)) return false;
+  const clips = teMap && (parts || [text]).map(teClip);
+  if (clips?.length && clips.every(Boolean)) { playClips(clips, parts || [text], onStart, onEnd); return true; }
+  return sayEnglish(text, onStart, onEnd);
+}
+function sayEnglish(text, onStart, onEnd) {
+  if (!('speechSynthesis' in window)) { onEnd?.(); return false; }
   try {
     const u = new SpeechSynthesisUtterance(speakable(text));
     const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN';
@@ -119,20 +122,25 @@ export function stopSpeech() {
 }
 
 /* ---- Telugu narration: recorded clips in /te/NNN.mp3, looked up by the English line they replace ---- */
-const TE_CACHE = 'ssl-te-v1'; // bump when the clips are re-recorded so old copies are dropped
+const TE_CACHE = 'ssl-te-v1'; // bump when clips are re-recorded; old ssl-te-* copies are then dropped (sw.js keeps any ssl-te-*)
 let lang = (() => { try { return localStorage.getItem('ssl.lang') || 'en'; } catch { return 'en'; } })();
-let teMap = null, clip = null, clipEnd = null;
-const norm = (t) => String(t).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+let teMap = null, tePatterns = [], clip = null, clipEnd = null;
+const norm = (t) => String(t) // keep in step with tools/check-te.mjs
+  .replace(/<\/?[a-z][^<>]*>/gi, ' ').replace(/&[a-z]+;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const clipUrl = (n) => `/te/${String(n).padStart(3, '0')}.mp3`;
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const teClip = (p) => { const t = norm(p); return teMap.get(t) ?? tePatterns.find(([re]) => re.test(t))?.[1]; };
 
-function playClips(list, onStart, onEnd) {
+function playClips(list, texts, onStart, onEnd) {
   let i = 0; clipEnd = onEnd;
   const next = () => {
     if (i === list.length) { clip = null; clipEnd = null; onEnd?.(); return; }
     const a = new Audio(clipUrl(list[i++])); clip = a;
     const go = () => { if (clip === a) next(); }; // ignore clips already stopped or replaced
-    a.onended = a.onerror = go;
-    a.play().catch(go);
+    a.onended = go;
+    // clip not downloaded and no internet: say the rest of the line in English rather than nothing
+    a.onerror = () => { if (clip !== a) return; clip = null; clipEnd = null; sayEnglish(texts.slice(i - 1).join(' '), null, onEnd); };
+    a.play().catch((e) => { if (e.name === 'NotAllowedError') go(); }); // load failures arrive as onerror
   };
   next(); onStart?.();
 }
@@ -140,8 +148,12 @@ function playClips(list, onStart, onEnd) {
 async function loadTelugu() {
   const rows = (await import('../data/te-voice.json')).default;
   teMap = new Map(rows.map(([en, n]) => [norm(en), n]));
+  // "Ray {n}: …", "∠i = {angle}°": these clips are worded to fit any value, so {…} matches whatever is said there
+  tePatterns = rows.filter(([en]) => /\{\w+\}/.test(en))
+    .map(([en, n]) => [new RegExp(`^${en.split(/\{\w+\}/).map((s) => esc(norm(s))).join('.{1,40}?')}$`, 'u'), n]);
   // keep every clip for offline use, one at a time in the background
   if (!('caches' in window)) return;
+  for (const k of await caches.keys()) if (k.startsWith('ssl-te-') && k !== TE_CACHE) await caches.delete(k); // old recordings
   const c = await caches.open(TE_CACHE);
   for (const n of new Set(rows.map((r) => r[1]))) {
     if (lang !== 'te') return;

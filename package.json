@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:te": "node tools/check-te.mjs"
   },
   "dependencies": {
     "gsap": "^3.12.5",
