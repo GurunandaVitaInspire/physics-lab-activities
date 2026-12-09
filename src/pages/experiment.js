@@ -22,6 +22,7 @@ export async function renderExperiment(app, id) {
       <span class="step-pill"></span>
       <div class="lab-actions">
         <button data-act="voice" title="Voice narration">🗣️</button>
+        <button data-act="lang" title="Narration language: English or తెలుగు + English"></button>
         <button data-act="sound" title="Sound effects">🔊</button>
         <button data-act="reset" title="Restart experiment">↺</button>
         <button data-act="record" class="rec-toggle" title="Lab record">📒</button>

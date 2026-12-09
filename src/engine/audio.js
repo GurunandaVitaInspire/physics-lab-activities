@@ -96,10 +96,14 @@ export function speakable(html) {
  * Read text aloud with the device's built-in voice (works offline, nothing to download).
  * Returns false when speech is unavailable or muted. onEnd also fires when speech is cancelled.
  */
-export function speak(text, { onStart, onEnd, force = false } = {}) {
-  if ((!force && (!state.voice || !state.sound)) || !('speechSynthesis' in window) || !text) return false;
+export function speak(text, { onStart, onEnd, force = false, parts } = {}) {
+  if ((!force && (!state.voice || !state.sound)) || !text) return false;
+  stopSpeech();
+  // Telugu: play the recorded clips when every part of the line has one; anything else falls back to English
+  const clips = teMap && (parts || [text]).map((p) => teMap.get(norm(p)));
+  if (clips?.length && clips.every(Boolean)) { playClips(clips, onStart, onEnd); return true; }
+  if (!('speechSynthesis' in window)) return false;
   try {
-    speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(speakable(text));
     const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN';
     u.rate = 0.95; u.pitch = 1.02; u.volume = 0.95;
@@ -109,4 +113,46 @@ export function speak(text, { onStart, onEnd, force = false } = {}) {
     return true;
   } catch { return false; }
 }
-export function stopSpeech() { try { speechSynthesis.cancel(); } catch { /* ignore */ } }
+export function stopSpeech() {
+  if (clip) { clip.pause(); clip = null; const f = clipEnd; clipEnd = null; f?.(); }
+  try { speechSynthesis.cancel(); } catch { /* ignore */ }
+}
+
+/* ---- Telugu narration: recorded clips in /te/NNN.mp3, looked up by the English line they replace ---- */
+const TE_CACHE = 'ssl-te-v1'; // bump when the clips are re-recorded so old copies are dropped
+let lang = (() => { try { return localStorage.getItem('ssl.lang') || 'en'; } catch { return 'en'; } })();
+let teMap = null, clip = null, clipEnd = null;
+const norm = (t) => String(t).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const clipUrl = (n) => `/te/${String(n).padStart(3, '0')}.mp3`;
+
+function playClips(list, onStart, onEnd) {
+  let i = 0; clipEnd = onEnd;
+  const next = () => {
+    if (i === list.length) { clip = null; clipEnd = null; onEnd?.(); return; }
+    const a = new Audio(clipUrl(list[i++])); clip = a;
+    const go = () => { if (clip === a) next(); }; // ignore clips already stopped or replaced
+    a.onended = a.onerror = go;
+    a.play().catch(go);
+  };
+  next(); onStart?.();
+}
+
+async function loadTelugu() {
+  const rows = (await import('../data/te-voice.json')).default;
+  teMap = new Map(rows.map(([en, n]) => [norm(en), n]));
+  // keep every clip for offline use, one at a time in the background
+  if (!('caches' in window)) return;
+  const c = await caches.open(TE_CACHE);
+  for (const n of new Set(rows.map((r) => r[1]))) {
+    if (lang !== 'te') return;
+    const u = clipUrl(n);
+    try { if (!(await c.match(u))) await c.add(u); } catch { return; /* offline: try again next visit */ }
+  }
+}
+export function language() { return lang; }
+export function setLanguage(l) {
+  lang = l; try { localStorage.setItem('ssl.lang', l); } catch { /* storage unavailable */ }
+  stopSpeech();
+  if (l === 'te') loadTelugu().catch(() => {}); else teMap = null;
+}
+if (lang === 'te') loadTelugu().catch(() => {});

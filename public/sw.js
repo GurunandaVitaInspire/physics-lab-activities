@@ -10,6 +10,7 @@ const PRECACHE = self.__PRECACHE || [];
 const CORE = `ssl-core-${VERSION}`;
 const MEDIA = 'ssl-media-v1';
 const FONTS = 'ssl-fonts-v1';
+const TE = 'ssl-te-v1'; // Telugu narration clips; filled by the page only when Telugu is chosen (see audio.js)
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -27,7 +28,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    const keep = new Set([CORE, MEDIA, FONTS]);
+    const keep = new Set([CORE, MEDIA, FONTS, TE]);
     for (const k of await caches.keys()) if (!keep.has(k)) await caches.delete(k);
     await self.clients.claim();
   })());
@@ -68,5 +69,6 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
   if (url.pathname.startsWith('/assets/')) { e.respondWith(cacheFirst(req, CORE)); return; } // hashed = immutable
+  if (url.pathname.startsWith('/te/')) { e.respondWith(cacheFirst(req, TE)); return; }
   if (/\.(webp|jpg|png|svg|webmanifest)$/.test(url.pathname)) { e.respondWith(staleWhileRevalidate(req, MEDIA)); return; }
 });

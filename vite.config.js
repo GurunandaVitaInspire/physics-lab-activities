@@ -37,7 +37,7 @@ function swPrecache() {
     closeBundle() {
       const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
       const files = walk(outDir).map((f) => '/' + path.relative(outDir, f).split(path.sep).join('/'))
-        .filter((f) => !/^\/(sw\.js|index\.html|vercel\.json)$/.test(f) && !f.endsWith('.map'));
+        .filter((f) => !/^\/(sw\.js|index\.html|vercel\.json)$/.test(f) && !f.endsWith('.map') && !f.startsWith('/te/')); // Telugu clips: fetched only by those who pick Telugu
       // app code first (needed to open a lab), pictures after
       files.sort((a, b) => (a.startsWith('/assets/') ? 0 : 1) - (b.startsWith('/assets/') ? 0 : 1));
       const version = crypto.createHash('sha1').update(files.join('|')).digest('hex').slice(0, 10);
