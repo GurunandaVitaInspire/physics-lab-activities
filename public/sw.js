@@ -28,8 +28,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keep = new Set([CORE, MEDIA, FONTS]);
-    // ssl-te-* holds the Telugu clips; the page (audio.js) names it and clears old versions itself
-    for (const k of await caches.keys()) if (!keep.has(k) && !k.startsWith('ssl-te-')) await caches.delete(k);
+    // ssl-en-* / ssl-te-* hold the recorded voice clips; the page (audio.js) names them and clears old versions itself
+    for (const k of await caches.keys()) if (!keep.has(k) && !/^ssl-(en|te)-/.test(k)) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -69,6 +69,6 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
   if (url.pathname.startsWith('/assets/')) { e.respondWith(cacheFirst(req, CORE)); return; } // hashed = immutable
-  if (url.pathname.startsWith('/te/')) { e.respondWith(caches.match(req).then((hit) => hit || fetch(req))); return; } // filled by audio.js
+  if (/^\/(en|te)\//.test(url.pathname)) { e.respondWith(caches.match(req).then((hit) => hit || fetch(req))); return; } // filled by audio.js
   if (/\.(webp|jpg|png|svg|webmanifest)$/.test(url.pathname)) { e.respondWith(staleWhileRevalidate(req, MEDIA)); return; }
 });

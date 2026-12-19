@@ -1,0 +1,297 @@
+﻿Drag the dilute H C L bottle to the test tube to pour about five millilitres.
+
+Drag the lead nitrate bottle onto test tube one to pour about two millilitres.
+
+Drag the potassium iodide bottle onto test tube two to pour about two millilitres.
+
+Drag test tube two (K I) onto test tube one and pour the potassium iodide into the lead nitrate.
+
+Lead ions and iodide ions combine to form lead iodide, which does not dissolve in water.
+
+Tap test tube one to shake it gently. Does the yellow solid dissolve?
+
+Lead iodide (P B I two) is a bright yellow, insoluble solid.
+
+K N O three is soluble, so it remains in solution while P B I two settles.
+
+P B two plus and K plus swap partners: an exchange of ions between two compounds is double displacement.
+
+What are the brown fumes seen on heating lead nitrate?
+
+N O two is a reddish-brown, poisonous gas.
+
+Drag the dropper to the boiling tube, then tap it to add two to three drops of water.
+
+Tap the dropper to squeeze out drop one of three.
+
+Tap the dropper to squeeze out drop two of three.
+
+Tap the dropper to squeeze out drop three of three.
+
+White anhydrous C U S O four turns blue when water is added.
+
+Drag the copper sulphate bottle onto test tube A to pour about ten millilitres.
+
+Drag the Time slider to leave the nail in the solution for about twenty minutes.
+
+Warm the water bath to about sixty-four degrees Celsius, hold the button. It only heats while you hold.
+
+Drag the dropper to the K M N O four bottle to fill it.
+
+Tap the dropper bulb to add one drop of K M N O four to the warm ethanol.
+
+What will happen to the purple colour of the first drop of K M N O four in warm ethanol?
+
+Alkaline K M N O four is an oxidising agent. It gives oxygen to ethanol and is used up, so its purple colour vanishes.
+
+Tap the dropper bulb again to add drop two.
+
+Tap the dropper bulb again to add drop three.
+
+Tap the dropper to keep adding K M N O four drop by drop until the colour stays.
+
+Why does the purple colour of K M N O four disappear at first?
+
+K M N O four supplies oxygen to oxidise ethanol and is reduced in the process, so its purple colour is lost.
+
+C H three C H two O H is oxidised to C H three C O O H (ethanoic acid).
+
+Drag the absolute ethanol bottle to the test tube to add one millilitres.
+
+Drag the glacial ethanoic acid bottle to the test tube to add one millilitres.
+
+Keep the mixture warming for five minutes, hold the button. Time only runs while you hold.
+
+A few drops of conc. H two S O four act as a catalyst (and absorb the water formed), speeding up the reaction.
+
+Drag the ethanoic acid bottle to test tube A to add about two millilitres.
+
+C O two reacts with C A (O H) whole two to give a white precipitate of C A C O three that makes the lime water look milky.
+
+Place the candle beyond C, more than thirty cm from the mirror.
+
+Now place the candle exactly at C (thirty cm).
+
+Place the candle between C and F (between fifteen cm and thirty cm).
+
+Place the candle exactly at F (fifteen cm). Then try to find the image with the screen.
+
+Finally, place the candle between F and P (closer than fifteen cm).
+
+Sunlight focused by a concave mirror makes a bright spot fifteen cm away. The radius of curvature is…
+
+R equals twof equals thirty cm.
+
+Place the candle beyond two F one, more than thirty cm from the lens.
+
+Now place the candle exactly at two F one (thirty cm from the lens).
+
+Next the candle goes between F one and two F one.
+
+With the candle between F one and two F one, the image on the screen will be…
+
+The image forms beyond two F two and is enlarged, this is how a projector works.
+
+Place the candle between F one and two F one, about twenty-one to twenty-nine cm from the lens.
+
+Place the candle exactly at F one (fifteen cm from the lens). Then look for its image with the screen.
+
+Place the candle between F one and the lens (closer than fifteen cm).
+
+An object is thirty cm in front of a convex lens of focal length fifteen cm. Where is the image?
+
+one over v equals one over f plus one over u equals one over fifteen minus one over thirty equals one over thirty, so v equals +thirty cm (at two F two, same size, inverted).
+
+For a convex lens the magnification is minus zero point five. The image is…
+
+A negative m means a real, inverted image, and a magnification of zero point five means the image is half the size.
+
+Only between F one and the optical centre does the lens give a virtual, erect, enlarged image.
+
+A ray enters a glass slab at an angle of incidence of forty degrees. At what angle does it come out of the opposite parallel face?
+
+The faces are parallel, so the emergent angle equals the angle of incidence: angle e equals angle i equals forty degrees.
+
+For i equals sixty degrees the angle of refraction in glass was thirty-five point three degrees. The refractive index of the glass is about…
+
+n equals sin sixty degrees over sin thirty-five point three degrees equals zero point eight six six over zero point five seven eight approximately one point five zero.
+
+A ray falls on a sixty degree prism at an angle of incidence of fifty degrees, and comes out at an angle of emergence of forty-seven degrees. The angle of deviation is…
+
+angle D equals i plus e minus A equals fifty degrees plus forty-seven degrees minus sixty degrees equals thirty-seven degrees.
+
+Tap the eye to change it into a hypermetropic (far-sighted) eye. It will try to read the letter twenty-five cm away.
+
+Drag the letter F to twenty-five cm from the eye (the normal near point).
+
+Bring the letter back to twenty-five cm, then choose the lens that lets the eye read it.
+
+The far point of a myopic eye is eighty cm. The power of the lens needed is…
+
+f equals minus eighty cm equals minus zero point eight m, so P equals one over f equals minus one point two five dioptre.
+
+Tap the lamp to switch it on. It sits at the focus of lens L one, so a parallel beam passes through the tank of clear water.
+
+Lens L two forms an image of the round hole in the cardboard. Drag the screen until the image of the hole is sharp.
+
+Drag the sodium thiosulphate (hypo) bottle onto the tank to add about two hundred g of crystals.
+
+Tap the sulphuric acid bottle to ask your teacher to add one to two millilitres of concentrated acid.
+
+With two cells instead of one, the current through the nichrome wire will…
+
+By Ohm’s law I equals V over R, so doubling V doubles I.
+
+A wire carries zero point five A when two point five V is applied across it. Its resistance is…
+
+R equals V over I equals two point five V divided by zero point five A equals five ohms.
+
+Drag wire one (nichrome, length l equals ten cm) into the gap between the two crocodile clips.
+
+Tap the plug key to close the circuit.
+
+Replace wire one with wire two, the same nichrome wire, but twice as long (two l).
+
+Wire two is twice as long as wire one (same thickness, same material). The current will…
+
+Unclip Wire one, Nichrome … it goes back on the bench.
+
+Drag Wire two, Nichrome (l equals twenty cm, d equals zero point one nine mm) into the gap between the clips.
+
+Now use wire three: nichrome, length l, but thicker (twice the area of cross-section).
+
+Unclip Wire two, Nichrome … it goes back on the bench.
+
+Drag Wire three, Nichrome (l equals ten cm, d equals zero point two six mm) into the gap between the clips.
+
+Finally use wire four: copper, the same length and thickness as wire one.
+
+Copper wire of the same length and thickness as wire one will give a current that is…
+
+Copper’s resistivity is about sixty-five times smaller than nichrome’s, so its resistance is tiny.
+
+Unclip Wire three, Nichrome … it goes back on the bench.
+
+Drag Wire four, Copper (l equals ten cm, d equals zero point one nine mm) into the gap between the clips.
+
+The current will be far above one A. Tap the range switch on the ammeter to select zero to five A first.
+
+R equals rho l over A: l doubles and A halves, so R becomes two times two equals four times.
+
+R is proportional to one over A, so the thinner wire (smaller area) has the larger resistance.
+
+Drag R one, R two and R three onto the board, one after another, on the marked places.
+
+Close the key and read the ammeter (between the key and R one).
+
+Drag the ammeter to the place marked A between R one and R two.
+
+If the ammeter is put between R one and R two instead, its reading will be…
+
+Now drag the ammeter to the place between R two and R three.
+
+With the key in, tap R one to clip the voltmeter across it.
+
+Now connect the voltmeter across all three, from the left end of R one to the right end of R three.
+
+Re-join the resistors in parallel: drag R one, R two and R three onto the new marked places, side by side.
+
+In parallel the current has three paths, so the total resistance is less than even the smallest resistor (five ohms).
+
+The current will be bigger now. Tap the range switch to set the ammeter to zero to three A.
+
+Tap R one: the ammeter is moved into the branch of R one (between R one and Q).
+
+Now tap R two to put the ammeter in its branch.
+
+Now tap R three to put the ammeter in its branch.
+
+Three resistors of two ohms, three ohms and five ohms are joined in series. The equivalent resistance is…
+
+R s equals two plus three plus five equals ten ohms.
+
+Two six ohm resistors are joined in parallel. Their equivalent resistance is…
+
+one over R p equals one over six plus one over six equals one over three, so R p equals three ohms.
+
+Slide the rheostat to the left to reduce the current to about one A.
+
+Drag the outer compass (in front of the wire) farther away from the wire, to about ten cm.
+
+Use the rule: in case one the current was towards you and the field upward. Which way was the force?
+
+The answer is Hydrogen. Zinc is more reactive than hydrogen, so it displaces hydrogen from hydrochloric acid: Z N plus two H C L gives Z N C L two plus H two. The gas is confirmed by the pop sound when a burning splinter is brought near it. Oxygen would make the splinter burn brighter instead.
+
+The answer is Yellow. When the solutions mix, P B two plus ions combine with I minus ions to form lead iodide, which is insoluble in water and settles as a bright yellow precipitate: P B (N O three) whole two plus two K I gives P B I two plus two K N O three. Potassium nitrate stays dissolved, so it adds no colour.
+
+The answer is N O two. On heating, lead nitrate decomposes: two P B (N O three) whole two gives two P B O plus four N O two plus O two. Nitrogen dioxide is the reddish-brown gas you see. Oxygen is also released, but it is colourless, so it cannot be the brown fumes.
+
+The answer is Thermal decomposition. A single reactant, lead nitrate, breaks down into simpler substances (P B O, N O two and O two) when heat is supplied, so it is a thermal decomposition reaction. A combination reaction is the opposite: two or more substances join to form a single product.
+
+The answer is Double displacement reaction. Both reactants are compounds, and they exchange their ions: P B two plus pairs with I minus, and K plus pairs with N O three minus. An exchange of ions between two compounds is a double displacement reaction. Since an insoluble solid, P B I two, forms, it is also a precipitation reaction.
+
+The answer is two H two plus O two gives two H two O. Count the atoms: two H two plus O two has four hydrogen and two oxygen atoms on the left, and two H two O also has four hydrogen and two oxygen atoms on the right. In H two plus O two gives H two O, there are two oxygen atoms on the left but only one on the right.
+
+The answer is Exothermic reaction. In respiration, glucose in our cells combines with oxygen and is oxidised: C six H twelve O six plus six O two gives six C O two plus six H two O plus energy. Because energy is released, respiration is an exothermic reaction. This energy keeps our body working.
+
+The answer is White. Blue copper sulphate crystals contain water of crystallisation, which gives them their blue colour. On heating, this water is driven off: C U S O four, five H two O gives C U S O four plus five H two O. Without its water, anhydrous copper sulphate is white.
+
+The answer is five. The formula of copper sulphate crystals is C U S O four, five H two O, which means five molecules of water of crystallisation are attached to each formula unit. This water is part of the crystal and gives it its blue colour. Washing soda, by contrast, has ten.
+
+The answer is Blue again. Anhydrous copper sulphate takes up water and gets back its water of crystallisation: C U S O four plus five H two O gives C U S O four, five H two O. The hydrated salt is blue, so the colour returns. This colour change can even be used to test for the presence of water.
+
+The answer is N A two C O three, ten H two O. Washing soda is sodium carbonate with ten molecules of water of crystallisation, N A two C O three, ten H two O, called sodium carbonate decahydrate. The other options are different salts: N A H C O three is baking soda, C A S O four, half H two O is Plaster of Paris and N A C L is common salt.
+
+The answer is Half. Plaster of Paris is calcium sulphate hemihydrate, C A S O four, half H two O, meaning two formula units share one water molecule. When mixed with water it sets into hard gypsum: C A S O four, half H two O plus one and a half H two O gives C A S O four, two H two O. The two water molecules belong to gypsum, not Plaster of Paris.
+
+The answer is seven. On the pH scale from zero to fourteen, a neutral solution such as pure water has pH seven, because it has equal amounts of hydrogen ions and hydroxide ions. Solutions with pH below seven are acidic, and those above seven are basic.
+
+The answer is Neutralisation. In neutralisation, the H plus ions of the acid combine with the O H minus ions of the base to form water, and the remaining ions form a salt, for example H C L plus N A O H gives N A C L plus H two O. The acid and base cancel each other’s effect.
+
+The answer is Pale green. Iron is more reactive than copper, so it displaces copper from the solution: F E plus C U S O four gives F E S O four plus C U. As iron sulphate forms, the blue colour of copper sulphate fades, and iron sulphate solution is pale green.
+
+The answer is Copper. Iron displaces copper from copper sulphate solution: F E plus C U S O four gives F E S O four plus C U. The copper metal set free deposits on the nail as a reddish-brown coating. It is not rust, because rusting needs air and water over several days.
+
+The answer is More reactive. In a displacement reaction, a more reactive metal pushes a less reactive metal out of its salt solution. Iron is above copper in the reactivity series, so F E plus C U S O four gives F E S O four plus C U takes place. How heavy a metal is has nothing to do with it.
+
+The answer is Brass. An alloy is a uniform mixture of a metal with other metals or a non-metal. Brass is made of copper and zinc. The tempting option, bronze, is copper and tin, while solder is lead and tin and is used for joining electrical wires.
+
+The answer is Ionic, hydrocarbon. A soap molecule is the sodium or potassium salt of a long-chain carboxylic acid. Its ionic head is hydrophilic and dissolves in water, while its long hydrocarbon tail is hydrophobic and dissolves in oil. This two-sided nature lets soap remove oily dirt.
+
+The answer is Ethanoic acid. Alkaline potassium permanganate is an oxidising agent that adds oxygen to ethanol: C H three C H two O H gives C H three C O O H. So, on warming, ethanol is oxidised to ethanoic acid. Ethene is made by dehydrating ethanol with hot concentrated sulphuric acid, not by oxidation.
+
+The answer is It is used up in oxidising ethanol. At first, K M N O four is used up as it oxidises ethanol to ethanoic acid, so its purple colour disappears. Once all the ethanol has been oxidised, no more K M N O four is consumed, and any extra added stays purple.
+
+The answer is Turns lime water milky. Ethanoic acid reacts with sodium carbonate to give carbon dioxide: two C H three C O O H plus N A two C O three gives two C H three C O O N A plus H two O plus C O two. C O two turns lime water milky by forming insoluble calcium carbonate: C A (O H) whole two plus C O two gives C A C O three plus H two O. A pop sound would mean hydrogen instead.
+
+The answer is Ethanoic acid. Vinegar is a five to eight percent solution of ethanoic acid, also called acetic acid, in water, and it is used as a preservative in pickles. Its sour taste comes from this acid. Ethanol is an alcohol, not an acid, so it cannot be the answer.
+
+The answer is Alcohol. The O H group is called the hydroxyl group, and compounds containing it are alcohols, such as ethanol, C H three C H two O H. Do not confuse it with the carboxylic acid group, C O O H, where the O H is attached to a C equals O group.
+
+The answer is two F two. For a convex lens, an object at two F one forms an image at two F two on the other side. The image is real, inverted and the same size as the object. The image forms at F two only when the object is very far away, at infinity.
+
+The answer is fifteen cm. For a spherical mirror, the focal length is half the radius of curvature: f equals R over two. So f equals thirty cm divided by two equals fifteen cm. Choosing thirty cm confuses the focal length with the radius, which is the distance from the pole to C.
+
+The answer is two dioptre. The power of a lens is the reciprocal of its focal length in metres: P equals one over f. So P equals one divided by zero point five m equals two dioptre (D). It is positive because the focal length is positive, as for a convex lens; minus two dioptre would be a concave lens.
+
+The answer is one over v plus one over u equals one over f. The mirror formula links object distance u, image distance v and focal length f: one over v plus one over u equals one over f, using the New Cartesian sign convention. The tempting option, one over v minus one over u equals one over f, is the lens formula, so do not mix them up.
+
+The answer is one point five. Refractive index tells how much light slows down in a medium compared with vacuum: n equals c over v. Light travels about one point five times slower in glass, so crown glass has n approximately one point five two. Water is one point three three, diamond is two point four two, and one point zero is for vacuum or air.
+
+The answer is Concave lens. In myopia, the eyeball is too long or the eye lens is too curved, so light from distant objects focuses in front of the retina. A concave (diverging) lens of suitable power spreads the rays slightly, moving the image back onto the retina. A convex lens would make it worse.
+
+The answer is Behind the retina. In hypermetropia, the eyeball is too short or the focal length of the eye lens is too long, so light from nearby objects focuses behind the retina. It is corrected with a convex (converging) lens, which brings the image forward onto the retina.
+
+The answer is twenty-five cm. The near point of a normal eye, the closest distance at which an object can be seen clearly without strain, is about twenty-five cm. This is called the least distance of distinct vision. The far point of a normal eye is at infinity.
+
+The answer is I. Ohm’s law says that the potential difference across a conductor is directly proportional to the current through it, provided the temperature stays the same: V is proportional to I, or V equals I R. So the V I graph is a straight line through the origin, and its slope gives the resistance.
+
+The answer is ten ohms. In series, the same current flows through each resistor, so the total resistance is the sum of the individual resistances: R s equals R one plus R two plus R three equals two plus three plus five equals ten ohms. The value zero point nine seven ohms would be for the same resistors in parallel.
+
+The answer is three ohms. In parallel, the reciprocals of the resistances add: one over R p equals one over six plus one over six equals two over six equals one over three, so R p equals three ohms. The total resistance in parallel is always less than the smallest single resistor. twelve ohms would be the series value.
+
+The answer is Each gets the full voltage and can be switched separately. In a parallel connection, each appliance is in its own branch across the mains, so each gets the full two hundred and twenty V supply. Each branch has its own switch, so appliances work independently. In series, the voltage would be shared and one fault would stop everything.
+
+The answer is Perpendicular. The force on a current-carrying conductor is greatest when the current is at right angles (ninety degrees) to the magnetic field. When the current is parallel or opposite to the field, there is no force at all, and at other angles the force is smaller.
+
+The answer is Uniform. Inside a long solenoid, the field lines are parallel straight lines, which shows that the magnetic field is the same at all points, or uniform. This is why a solenoid behaves like a bar magnet and can be used to make an electromagnet.

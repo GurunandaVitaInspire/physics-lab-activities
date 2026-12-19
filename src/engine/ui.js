@@ -1,6 +1,7 @@
 // Experiment HUD: instruction banner, lab record notebook, readouts, controls, predictions, finish + quiz.
 import gsap from 'gsap';
-import { sfx, speak, stopSpeech, setSound, soundOn, setVoice, voiceOn, unlockAudio, language, setLanguage } from './audio.js';
+import { sfx, speak, stopSpeech, setSound, soundOn, setVoice, voiceOn, unlockAudio, language, setLanguage, vary } from './audio.js';
+import { RIGHT, WRONG, GOOD_GUESS, BAD_GUESS } from '../data/feedback.js';
 import { saveProgress } from '../progress.js';
 import { AUTO } from './Lab.js';
 
@@ -278,7 +279,9 @@ export class LabUI {
         if (!ok) b.classList.add('wrong');
         sfx(ok ? 'success' : 'wrong');
         const ex = ov.querySelector('.pc-ex'); ex.hidden = false;
-        ex.innerHTML = `<b>${ok ? 'Good prediction!' : 'Let’s see what really happens.'}</b> ${ok ? explain : 'Watch carefully in the next step.'}<button class="pc-go">Continue ▸</button>`;
+        const head = vary(ok ? GOOD_GUESS : BAD_GUESS), why = ok ? explain : '';
+        ex.innerHTML = `<b>${head}</b> ${why}<button class="pc-go">Continue ▸</button>`;
+        speak(`${head} ${why}`, { parts: [head, why].filter(Boolean), optional: true });
         ex.querySelector('.pc-go').onclick = () => { gsap.to(ov, { opacity: 0, duration: 0.3, onComplete: () => ov.remove() }); res({ correct: ok, choice: i }); };
       });
     });
@@ -372,15 +375,19 @@ export class LabUI {
           if (!ok) b.classList.add('wrong');
           sfx(ok ? 'success' : 'wrong');
           const ex = ov.querySelector('.qz-ex'); ex.hidden = false;
-          ex.innerHTML = `<b>${ok ? 'Correct!' : 'Not quite.'}</b> ${q.explain || ''}<button class="primary qz-next">${i + 1 < quiz.length ? 'Next ▸' : 'See my result ▸'}</button>`;
+          const head = vary(ok ? RIGHT : WRONG);
+          speak(`${head} ${q.explain || ''}`, { parts: [head, q.explain].filter(Boolean), optional: true });
+          ex.innerHTML = `<b>${head}</b> ${q.explain || ''}<button class="primary qz-next">${i + 1 < quiz.length ? 'Next ▸' : 'See my result ▸'}</button>`;
           ex.querySelector('.qz-next').onclick = () => { delete ov.dataset.lock; i++; i < quiz.length ? show() : done(); };
         };
       };
       const done = () => {
         const stars = score === quiz.length ? 3 : score >= Math.ceil(quiz.length / 2) ? 2 : 1;
         saveProgress(this.meta.id, stars);
+        const verdict = stars === 3 ? 'Perfect! You really understood this experiment.' : stars === 2 ? 'Good work! Re-read your lab record to get all three stars.' : 'Keep going — try the experiment again and watch closely.';
+        speak(verdict, { optional: true });
         ov.innerHTML = `<div class="qz-card qz-done"><div class="stars">${[1, 2, 3].map((s) => `<span class="${s <= stars ? 'on' : ''}">★</span>`).join('')}</div>
-          <h2>${score} / ${quiz.length} correct</h2><p>${stars === 3 ? 'Perfect! You really understood this experiment.' : stars === 2 ? 'Good work! Re-read your lab record to get all three stars.' : 'Keep going — try the experiment again and watch closely.'}</p>
+          <h2>${score} / ${quiz.length} correct</h2><p>${verdict}</p>
           <div class="fin-actions">${this.hooks.next ? `<button class="primary qz-nextexp">Next experiment ▸</button>` : ''}<button class="qz-again">Do it again</button><button class="qz-back">Back to lesson</button></div></div>`;
         gsap.from(ov.querySelectorAll('.stars span'), { scale: 0, rotate: -40, duration: 0.5, stagger: 0.15, ease: 'back.out(2)' });
         sfx('success');

@@ -70,6 +70,9 @@ const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅':
  */
 export function speakable(html) {
   let t = String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, ' and ');
+  t = t.replace(/(\d)\s?–\s?(\d)/g, '$1 to $2').replace(/\b([A-Z])–([A-Z])\b/g, '$1 $2') // 2–3 drops, V–I graph
+    .replace(/(^|\s)[–—−-](?=[A-Z(])/g, '$1') // the –OH group
+    .replace(/\bp\.d\.(s?)/g, 'potential difference$1').replace(/(\d)½/g, '$1 and a half ').replace(/\bR([spt])\b/g, 'R $1').replace(/VIBGYOR/g, 'Vibgyor');
   t = t.replace(/[₀-₉]/g, (c) => SUB[c])
     .replace(/([²³]?)([⁺⁻])/g, (m, n, s) => ` ${n === '²' ? 'two ' : n === '³' ? 'three ' : ''}${s === '⁺' ? 'plus' : 'minus'}`) // Pb²⁺ → "Pb two plus"
     .replace(/²/g, ' squared ').replace(/³/g, ' cubed ').replace(/÷/g, ' divided by ');
@@ -81,28 +84,46 @@ export function speakable(html) {
     const said = body.match(/[A-Z][a-z]?|\d+/g).map((p) => (/\d/.test(p) ? p : p.toUpperCase().split('').join(' '))).join(' ');
     return `${pre}${coef ? coef + ' ' : ''}${said}`;
   });
-  t = t.replace(/\)(\d+)/g, '), $1');
+  t = t.replace(/\)(\d+)/g, ') whole $1') // Ca(OH)₂ → "C A (O H) whole 2"
+    .replace(/(?<![A-Za-z])(Zn|Fe|Cu|Pb|Ca|Na|Mg|Ag|Hg|Cl)(?![a-z])/g, (m) => ` ${m.toUpperCase().split('').join(' ')} `) // lone symbols: Zn, Cu²⁺
+    .replace(/([A-Z\d)])\s?\((aq|s|g|l)\)/g, (m, c, st) => `${c} ${{ aq: 'aqueous', s: 'solid', g: 'gas', l: 'liquid' }[st]}`) // Zn(s), not tube(s)
+    .replace(/(\d) D\b/g, '$1 dioptre').replace(/Ω(?=\s+resistors?\b)/g, ' ohm');
   return t
     .replace(/·/g, ', ').replace(/½/g, ' half ').replace(/→/g, ' gives ').replace(/⇌/g, ' gives ').replace(/∝/g, ' is proportional to ')
     .replace(/Ω\s?m\b/g, ' ohm metre').replace(/(^|[^\d.])1\s?Ω/g, '$1 1 ohm').replace(/Ω/g, ' ohms').replace(/ρ/g, ' rho ').replace(/°C/g, ' degrees Celsius').replace(/°/g, ' degrees')
     .replace(/\s[−-]\s/g, ' minus ').replace(/\s\+\s/g, ' plus ').replace(/\s=\s/g, ' equals ').replace(/\s×\s/g, ' times ')
     .replace(/(\w)\s?\/\s?(\w)/g, '$1 over $2').replace(/~/g, 'about ').replace(/≈/g, ' approximately ').replace(/≠/g, ' is not equal to ').replace(/[≥]/g, ' at least ').replace(/[≤]/g, ' at most ').replace(/[—–]/g, ', ')
-    .replace(/\(aq\)/g, ' aqueous').replace(/\(s\)/g, ' solid').replace(/\(g\)/g, ' gas').replace(/\(l\)/g, ' liquid')
+    .replace(/∠/g, ' angle ').replace(/⁄/g, ' over ').replace(/</g, ' is less than ').replace(/>/g, ' is greater than ').replace(/λ/g, ' lambda ').replace(/[|↑↓]/g, '')
     .replace(/−/g, ' minus ').replace(/=/g, ' equals ')
-    .replace(/\s+/g, ' ').trim();
+    .replace(/\s+/g, ' ').replace(/ ([.,;:!?)])/g, '$1').replace(/\( /g, '(').replace(/,(\s*,)+/g, ',').trim();
 }
 
 /**
  * Read text aloud with the device's built-in voice (works offline, nothing to download).
  * Returns false when speech is unavailable or muted. onEnd also fires when speech is cancelled.
  */
-export function speak(text, { onStart, onEnd, force = false, parts } = {}) {
+export function speak(text, { onStart, onEnd, force = false, parts, optional = false } = {}) {
   if ((!force && (!state.voice || !state.sound)) || !text) return false;
+  const list = parts || [text];
+  // recorded clips when every part of the line has one: Telugu if chosen, else English; anything else uses the device's voice
+  const te = lang === 'te' && voices.te && list.map((p) => clipOf('te', p));
+  if (optional && te && !te.every(Boolean)) return false; // extra feedback with no Telugu clip yet: stay quiet, don't switch language
+  const en = list.map((p) => clipOf('en', p));
   stopSpeech();
-  // Telugu: play the recorded clips when every part of the line has one; anything else falls back to English
-  const clips = teMap && (parts || [text]).map(teClip);
-  if (clips?.length && clips.every(Boolean)) { playClips(clips, parts || [text], onStart, onEnd); return true; }
+  if (te && te.every(Boolean)) { playClips(te.map((n) => clipUrl('te', n)), list, onStart, onEnd); return true; }
+  if (en.every(Boolean)) { playClips(en.map((n) => clipUrl('en', n)), list, onStart, onEnd); return true; }
   return sayEnglish(text, onStart, onEnd);
+}
+
+/** One of several ways to say the same thing, never the same one twice in a row. Only lines recorded in the current language. */
+const lastPick = new Map();
+export function vary(lines) {
+  const said = voices[lang] ? lines.filter((t) => clipOf(lang, t)) : lines;
+  const pool = said.length ? said : lines.slice(0, 1);
+  const fresh = pool.length > 1 ? pool.filter((t) => t !== lastPick.get(lines)) : pool;
+  const t = fresh[Math.floor(Math.random() * fresh.length)];
+  lastPick.set(lines, t);
+  return t;
 }
 function sayEnglish(text, onStart, onEnd) {
   if (!('speechSynthesis' in window)) { onEnd?.(); return false; }
@@ -121,43 +142,53 @@ export function stopSpeech() {
   try { speechSynthesis.cancel(); } catch { /* ignore */ }
 }
 
-/* ---- Telugu narration: recorded clips in /te/NNN.mp3, looked up by the English line they replace ---- */
-const TE_CACHE = 'ssl-te-v1'; // bump when clips are re-recorded; old ssl-te-* copies are then dropped (sw.js keeps any ssl-te-*)
+/* ---- Recorded narration: clips in /en/NNN.mp3 and /te/NNN.mp3, looked up by the English line they replace ---- */
+const RECORDED = { // bump a cache name when its clips are re-recorded; old copies are then dropped (sw.js keeps any ssl-en-* / ssl-te-*)
+  en: { rows: () => import('../data/en-voice.json'), cache: 'ssl-en-v1' },
+  te: { rows: () => import('../data/te-voice.json'), cache: 'ssl-te-v1' },
+};
 let lang = (() => { try { return localStorage.getItem('ssl.lang') || 'en'; } catch { return 'en'; } })();
-let teMap = null, tePatterns = [], clip = null, clipEnd = null;
+const voices = {}; // language -> { map, patterns }, once its clip list has loaded
+let clip = null, clipEnd = null;
 const norm = (t) => String(t) // keep in step with tools/check-te.mjs
   .replace(/<\/?[a-z][^<>]*>/gi, ' ').replace(/&[a-z]+;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const clipUrl = (n) => `/te/${String(n).padStart(3, '0')}.mp3`;
+const clipUrl = (l, n) => `/${l}/${String(n).padStart(3, '0')}.mp3`;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const teClip = (p) => { const t = norm(p); return teMap.get(t) ?? tePatterns.find(([re]) => re.test(t))?.[1]; };
+const clipOf = (l, p) => { const v = voices[l]; if (!v) return undefined; const t = norm(p); return v.map.get(t) ?? v.patterns.find(([re]) => re.test(t))?.[1]; };
 
-function playClips(list, texts, onStart, onEnd) {
+function playClips(urls, texts, onStart, onEnd) {
   let i = 0; clipEnd = onEnd;
   const next = () => {
-    if (i === list.length) { clip = null; clipEnd = null; onEnd?.(); return; }
-    const a = new Audio(clipUrl(list[i++])); clip = a;
+    if (i === urls.length) { clip = null; clipEnd = null; onEnd?.(); return; }
+    const a = new Audio(urls[i++]); clip = a;
     const go = () => { if (clip === a) next(); }; // ignore clips already stopped or replaced
     a.onended = go;
-    // clip not downloaded and no internet: say the rest of the line in English rather than nothing
+    // clip not downloaded and no internet: say the rest of the line with the device's voice rather than nothing
     a.onerror = () => { if (clip !== a) return; clip = null; clipEnd = null; sayEnglish(texts.slice(i - 1).join(' '), null, onEnd); };
     a.play().catch((e) => { if (e.name === 'NotAllowedError') go(); }); // load failures arrive as onerror
   };
   next(); onStart?.();
 }
 
-async function loadTelugu() {
-  const rows = (await import('../data/te-voice.json')).default;
-  teMap = new Map(rows.map(([en, n]) => [norm(en), n]));
+async function loadVoice(l) {
+  const rows = (await RECORDED[l].rows()).default;
   // "Ray {n}: …", "∠i = {angle}°": these clips are worded to fit any value, so {…} matches whatever is said there
-  tePatterns = rows.filter(([en]) => /\{\w+\}/.test(en))
-    .map(([en, n]) => [new RegExp(`^${en.split(/\{\w+\}/).map((s) => esc(norm(s))).join('.{1,40}?')}$`, 'u'), n]);
-  // keep every clip for offline use, one at a time in the background
-  if (!('caches' in window)) return;
-  for (const k of await caches.keys()) if (k.startsWith('ssl-te-') && k !== TE_CACHE) await caches.delete(k); // old recordings
-  const c = await caches.open(TE_CACHE);
+  voices[l] = {
+    map: new Map(rows.map(([en, n]) => [norm(en), n])),
+    patterns: rows.filter(([en]) => /\{\w+\}/.test(en)).map(([en, n]) => [new RegExp(`^${en.split(/\{\w+\}/).map((s) => esc(norm(s))).join('.{1,40}?')}$`, 'u'), n]),
+  };
+  // keep the chosen language's clips for offline use, one at a time in the background (not on "save data" or 2G)
+  const conn = navigator.connection;
+  if (!('caches' in window) || (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')))) return;
+  // wait until the page and its 3D assets have loaded, so clip downloads don't slow the first screen
+  if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
+  await new Promise((r) => setTimeout(r, 4000));
+  const { cache } = RECORDED[l], prefix = cache.replace(/v\d+$/, '');
+  for (const k of await caches.keys()) if (k.startsWith(prefix) && k !== cache) await caches.delete(k); // old recordings
+  const c = await caches.open(cache);
   for (const n of new Set(rows.map((r) => r[1]))) {
-    if (lang !== 'te') return;
-    const u = clipUrl(n);
+    if (lang !== l) return;
+    const u = clipUrl(l, n);
     try { if (!(await c.match(u))) await c.add(u); } catch { return; /* offline: try again next visit */ }
   }
 }
@@ -165,6 +196,7 @@ export function language() { return lang; }
 export function setLanguage(l) {
   lang = l; try { localStorage.setItem('ssl.lang', l); } catch { /* storage unavailable */ }
   stopSpeech();
-  if (l === 'te') loadTelugu().catch(() => {}); else teMap = null;
+  loadVoice(l).catch(() => {});
 }
-if (lang === 'te') loadTelugu().catch(() => {});
+loadVoice('en').catch(() => {}); // English clips also stand in for any line Telugu has no clip for
+if (lang === 'te') loadVoice('te').catch(() => {});

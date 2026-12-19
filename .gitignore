@@ -8,3 +8,4 @@ dist/
 # Telugu voice working files (the app only needs public/te/*.mp3)
 *.wav
 telugu-voice/
+english-voice/work/

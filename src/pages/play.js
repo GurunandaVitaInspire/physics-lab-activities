@@ -2,7 +2,8 @@
 import gsap from 'gsap';
 import { findLesson, credit } from '../data/lessons.js';
 import { challenges } from '../data/challenges.js';
-import { sfx, unlockAudio, soundOn, setSound, speak, stopSpeech, language, setLanguage } from '../engine/audio.js';
+import { sfx, unlockAudio, soundOn, setSound, speak, stopSpeech, language, setLanguage, vary } from '../engine/audio.js';
+import { RIGHT, WRONG, TIMEOUT } from '../data/feedback.js';
 import { icon } from './icons.js';
 
 const ROUND = 10, TIME = 15, LIVES = 3;
@@ -83,7 +84,8 @@ export async function renderPlay(app, slug) {
       $('.pl-bar i').style.width = `${(i / ROUND) * 100}%`;
       $('.pl-streak').innerHTML = streak >= 2 ? `🔥 ×${Math.min(streak, 5)}` : '';
     };
-    const countTo = (v) => { const o = { v: shown }; gsap.to(o, { v, duration: 0.6, onUpdate: () => { $('.pl-score b').textContent = Math.round(o.v); } }); shown = v; };
+    const scoreEl = $('.pl-score b'); // held, so a count still running after leaving the page writes to a detached node, not null
+    const countTo = (v) => { const o = { v: shown }; gsap.to(o, { v, duration: 0.6, onUpdate: () => { scoreEl.textContent = Math.round(o.v); } }); shown = v; };
 
     const ask = () => {
       if (!alive) return;
@@ -130,7 +132,7 @@ export async function renderPlay(app, slug) {
         hud();
         // "Why?" panel: the verdict, the right answer and the theory behind it — shown and read aloud.
         const ans = q.options[q.answer];
-        const verdict = ok ? 'Correct!' : k < 0 ? 'Time’s up!' : 'Not quite.';
+        const verdict = vary(ok ? RIGHT : k < 0 ? TIMEOUT : WRONG);
         const ex = $('.pl-ex'); ex.hidden = false;
         ex.className = `pl-ex ${ok ? 'ok' : 'no'}`;
         ex.innerHTML = `
@@ -140,7 +142,7 @@ export async function renderPlay(app, slug) {
           <div class="pl-ex-why"><small>Why?</small><p>${q.explain}</p></div>
           <div class="pl-ex-foot"><span class="pl-ex-hint">Enter ↵ for next</span><button class="btn primary sm pl-next">${i + 1 < ROUND && lives > 0 ? 'Next ▸' : 'See result ▸'}</button></div>`;
         const say = ex.querySelector('.pl-say');
-        const talk = (force) => speak(`${verdict} ${ok ? `${ans} is right.` : `The correct answer is ${ans}.`} ${q.explain}`, {
+        const talk = (force) => speak(`${verdict} The answer is ${ans}. ${q.explain}`, {
           force, parts: [verdict, q.explain], // Telugu clips: verdict, then "సరైన జవాబు: … + why"
           onStart: () => { say.classList.add('on'); say.querySelector('.pl-say-t').textContent = 'Stop'; },
           onEnd: () => { say.classList.remove('on'); say.querySelector('.pl-say-t').textContent = 'Listen'; },
