@@ -767,7 +767,8 @@ export class Lab {
     const fps = a.n / a.t; a.t = 0; a.n = 0;
     const base = Math.min(window.devicePixelRatio || 1, quality.level === 'high' ? 1.5 : 1);
     let s = a.scale;
-    if (fps < 30 && s > 0.6) s -= 0.15; else if (fps > 55 && s < 1) s += 0.1;
+    // below 40 fps the motion visibly stutters; one step back up adds at most ~36% pixels, too little to fall from 55 to under 40, so it does not bounce
+    if (fps < 40 && s > 0.6) s -= 0.15; else if (fps > 55 && s < 1) s += 0.1;
     if (s !== a.scale) { a.scale = s; this.renderer.setPixelRatio(base * s); this.composer.setPixelRatio(base * s); this.resize(); }
   }
 
