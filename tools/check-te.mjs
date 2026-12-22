@@ -1,4 +1,4 @@
-// Check that every English line with a recorded clip (src/data/te-voice.json, en-voice.json) is still spoken by the app.
+// Check that every English line with a recorded clip (src/data/te-voice.json, hi-voice.json, en-voice.json) is still spoken by the app.
 // Clips are found by their exact English wording, so rewording a line in a lab silently drops its recorded voice.
 // Run: npm run check:te   (exits 1 and lists the lines that no longer match)
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ const templates = [...src.matchAll(/`([^`]*\$\{[^`]*)`/g)].filter((m) => norm(m[
 const spoken = (t) => code.includes(` ${t} `) || templates.some((re) => re.test(t));
 
 const bad = [];
-for (const [lang, file] of [['Telugu', 'te-voice'], ['English', 'en-voice']]) {
+for (const [lang, file] of [['Telugu', 'te-voice'], ['Hindi', 'hi-voice'], ['English', 'en-voice']]) {
   if (!fs.existsSync(`src/data/${file}.json`)) continue;
   const rows = JSON.parse(fs.readFileSync(`src/data/${file}.json`, 'utf8'));
   const before = bad.length;

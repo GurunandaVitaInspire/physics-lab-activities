@@ -1,6 +1,6 @@
 // Experiment HUD: instruction banner, lab record notebook, readouts, controls, predictions, finish + quiz.
 import gsap from 'gsap';
-import { sfx, speak, stopSpeech, setSound, soundOn, setVoice, voiceOn, unlockAudio, language, setLanguage, vary } from './audio.js';
+import { sfx, speak, stopSpeech, setSound, soundOn, setVoice, voiceOn, unlockAudio, languageLabel, nextLanguage, vary } from './audio.js';
 import { RIGHT, WRONG, GOOD_GUESS, BAD_GUESS } from '../data/feedback.js';
 import { saveProgress } from '../progress.js';
 import { AUTO } from './Lab.js';
@@ -65,9 +65,9 @@ export class LabUI {
     const tb = this.root.querySelector('.lab-actions');
     const voiceBtn = tb.querySelector('[data-act="voice"]'), soundBtn = tb.querySelector('[data-act="sound"]');
     const langBtn = tb.querySelector('[data-act="lang"]');
-    const sync = () => { voiceBtn.classList.toggle('off', !voiceOn()); soundBtn.classList.toggle('off', !soundOn()); langBtn.textContent = language() === 'te' ? 'తె' : 'EN'; };
+    const sync = () => { voiceBtn.classList.toggle('off', !voiceOn()); soundBtn.classList.toggle('off', !soundOn()); langBtn.textContent = languageLabel(); };
     voiceBtn.onclick = () => { setVoice(!voiceOn()); sync(); };
-    langBtn.onclick = () => { setLanguage(language() === 'te' ? 'en' : 'te'); sync(); };
+    langBtn.onclick = () => { nextLanguage(); sync(); };
     soundBtn.onclick = () => { setSound(!soundOn()); sync(); };
     tb.querySelector('[data-act="reset"]').onclick = () => this.hooks.onReset?.();
     tb.querySelector('[data-act="record"]').onclick = () => this.root.classList.toggle('show-record');

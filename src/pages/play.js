@@ -2,7 +2,7 @@
 import gsap from 'gsap';
 import { findLesson, credit } from '../data/lessons.js';
 import { challenges } from '../data/challenges.js';
-import { sfx, unlockAudio, soundOn, setSound, speak, stopSpeech, language, setLanguage, vary } from '../engine/audio.js';
+import { sfx, unlockAudio, soundOn, setSound, speak, stopSpeech, languageLabel, nextLanguage, vary } from '../engine/audio.js';
 import { RIGHT, WRONG, TIMEOUT } from '../data/feedback.js';
 import { icon } from './icons.js';
 
@@ -23,12 +23,12 @@ export async function renderPlay(app, slug) {
   <div class="play-page" style="--accent:${l.color}">
     <header class="site-head">
       <a class="brand" href="#/"><img src="/favicon.svg" alt="" width="34" height="34"><span><b>Smart Physics Lab</b><small>${credit}</small></span></a>
-      <div class="play-head-actions"><button class="btn ghost sm lang" title="Narration language: English or తెలుగు + English">${language() === 'te' ? 'తె' : 'EN'}</button><button class="btn ghost sm snd">${soundOn() ? '🔊' : '🔇'}</button><a class="btn ghost sm" href="#/lesson/${l.slug}">← Lesson ${l.no}</a></div>
+      <div class="play-head-actions"><button class="btn ghost sm lang" title="Narration language: English, తెలుగు or हिन्दी">${languageLabel()}</button><button class="btn ghost sm snd">${soundOn() ? '🔊' : '🔇'}</button><a class="btn ghost sm" href="#/lesson/${l.slug}">← Lesson ${l.no}</a></div>
     </header>
     <main class="play-stage"></main>
   </div>`;
   const stage = app.querySelector('.play-stage');
-  app.querySelector('.lang').onclick = (e) => { setLanguage(language() === 'te' ? 'en' : 'te'); e.currentTarget.textContent = language() === 'te' ? 'తె' : 'EN'; };
+  app.querySelector('.lang').onclick = (e) => { nextLanguage(); e.currentTarget.textContent = languageLabel(); };
   app.querySelector('.snd').onclick = (e) => { setSound(!soundOn()); e.currentTarget.textContent = soundOn() ? '🔊' : '🔇'; };
 
   const intro = () => {
@@ -143,7 +143,7 @@ export async function renderPlay(app, slug) {
           <div class="pl-ex-foot"><span class="pl-ex-hint">Enter ↵ for next</span><button class="btn primary sm pl-next">${i + 1 < ROUND && lives > 0 ? 'Next ▸' : 'See result ▸'}</button></div>`;
         const say = ex.querySelector('.pl-say');
         const talk = (force) => speak(`${verdict} The answer is ${ans}. ${q.explain}`, {
-          force, parts: [verdict, q.explain], // Telugu clips: verdict, then "సరైన జవాబు: … + why"
+          force, parts: [verdict, q.explain], // Telugu/Hindi clips: verdict, then "the answer is … + why"
           onStart: () => { say.classList.add('on'); say.querySelector('.pl-say-t').textContent = 'Stop'; },
           onEnd: () => { say.classList.remove('on'); say.querySelector('.pl-say-t').textContent = 'Listen'; },
         });

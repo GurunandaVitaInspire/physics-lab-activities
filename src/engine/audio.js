@@ -105,12 +105,12 @@ export function speakable(html) {
 export function speak(text, { onStart, onEnd, force = false, parts, optional = false } = {}) {
   if ((!force && (!state.voice || !state.sound)) || !text) return false;
   const list = parts || [text];
-  // recorded clips when every part of the line has one: Telugu if chosen, else English; anything else uses the device's voice
-  const te = lang === 'te' && voices.te && list.map((p) => clipOf('te', p));
-  if (optional && te && !te.every(Boolean)) return false; // extra feedback with no Telugu clip yet: stay quiet, don't switch language
+  // recorded clips when every part of the line has one: the chosen language (Telugu, Hindi), else English; anything else uses the device's voice
+  const own = lang !== 'en' && voices[lang] && list.map((p) => clipOf(lang, p));
+  if (optional && own && !own.every(Boolean)) return false; // extra feedback with no clip in the chosen language yet: stay quiet, don't switch language
   const en = list.map((p) => clipOf('en', p));
   stopSpeech();
-  if (te && te.every(Boolean)) { playClips(te.map((n) => clipUrl('te', n)), list, onStart, onEnd); return true; }
+  if (own && own.every(Boolean)) { playClips(own.map((n) => clipUrl(lang, n)), list, onStart, onEnd); return true; }
   if (en.every(Boolean)) { playClips(en.map((n) => clipUrl('en', n)), list, onStart, onEnd); return true; }
   return sayEnglish(text, onStart, onEnd);
 }
@@ -142,12 +142,13 @@ export function stopSpeech() {
   try { speechSynthesis.cancel(); } catch { /* ignore */ }
 }
 
-/* ---- Recorded narration: clips in /en/NNN.mp3 and /te/NNN.mp3, looked up by the English line they replace ---- */
-const RECORDED = { // bump a cache name when its clips are re-recorded; old copies are then dropped (sw.js keeps any ssl-en-* / ssl-te-*)
-  en: { rows: () => import('../data/en-voice.json'), cache: 'ssl-en-v1' },
-  te: { rows: () => import('../data/te-voice.json'), cache: 'ssl-te-v1' },
+/* ---- Recorded narration: clips in /en/, /te/ and /hi/NNN.mp3, looked up by the English line they replace ---- */
+const RECORDED = { // bump a cache name when its clips are re-recorded; old copies are then dropped (sw.js keeps any ssl-en-* / ssl-te-* / ssl-hi-*)
+  en: { rows: () => import('../data/en-voice.json'), cache: 'ssl-en-v1', label: 'EN' },
+  te: { rows: () => import('../data/te-voice.json'), cache: 'ssl-te-v1', label: 'తె' },
+  hi: { rows: () => import('../data/hi-voice.json'), cache: 'ssl-hi-v1', label: 'हि' },
 };
-let lang = (() => { try { return localStorage.getItem('ssl.lang') || 'en'; } catch { return 'en'; } })();
+let lang = (() => { try { const l = localStorage.getItem('ssl.lang'); return l in RECORDED ? l : 'en'; } catch { return 'en'; } })();
 const voices = {}; // language -> { map, patterns }, once its clip list has loaded
 let clip = null, clipEnd = null;
 const norm = (t) => String(t) // keep in step with tools/check-te.mjs
@@ -193,10 +194,14 @@ async function loadVoice(l) {
   }
 }
 export function language() { return lang; }
+/** Short label for the language button: EN, తె, हि. */
+export function languageLabel() { return RECORDED[lang]?.label || 'EN'; }
+/** The language button steps through English, Telugu and Hindi. */
+export function nextLanguage() { const ls = Object.keys(RECORDED); setLanguage(ls[(ls.indexOf(lang) + 1) % ls.length]); }
 export function setLanguage(l) {
   lang = l; try { localStorage.setItem('ssl.lang', l); } catch { /* storage unavailable */ }
   stopSpeech();
   loadVoice(l).catch(() => {});
 }
-loadVoice('en').catch(() => {}); // English clips also stand in for any line Telugu has no clip for
-if (lang === 'te') loadVoice('te').catch(() => {});
+loadVoice('en').catch(() => {}); // English clips also stand in for any line Telugu or Hindi has no clip for
+if (lang !== 'en') loadVoice(lang).catch(() => {});

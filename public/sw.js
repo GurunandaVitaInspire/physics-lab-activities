@@ -28,8 +28,8 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keep = new Set([CORE, MEDIA, FONTS]);
-    // ssl-en-* / ssl-te-* hold the recorded voice clips; the page (audio.js) names them and clears old versions itself
-    for (const k of await caches.keys()) if (!keep.has(k) && !/^ssl-(en|te)-/.test(k)) await caches.delete(k);
+    // ssl-en-* / ssl-te-* / ssl-hi-* hold the recorded voice clips; the page (audio.js) names them and clears old versions itself
+    for (const k of await caches.keys()) if (!keep.has(k) && !/^ssl-(en|te|hi)-/.test(k)) await caches.delete(k);
     await self.clients.claim();
   })());
 });

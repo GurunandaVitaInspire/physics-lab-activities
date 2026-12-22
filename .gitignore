@@ -9,3 +9,6 @@ dist/
 *.wav
 telugu-voice/
 english-voice/work/
+
+# Hindi voice working files
+hindi-voice/work/
