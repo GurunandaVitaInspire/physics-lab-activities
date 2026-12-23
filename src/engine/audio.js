@@ -142,8 +142,8 @@ export function stopSpeech() {
   try { speechSynthesis.cancel(); } catch { /* ignore */ }
 }
 
-/* ---- Recorded narration: clips in /en/, /te/ and /hi/NNN.mp3, looked up by the English line they replace ---- */
-const RECORDED = { // bump a cache name when its clips are re-recorded; old copies are then dropped (sw.js keeps any ssl-en-* / ssl-te-* / ssl-hi-*)
+/* ---- Recorded narration: clips in /<language>/NNN.mp3, looked up by the English line they replace ---- */
+const RECORDED = { // bump a cache name when its clips are re-recorded; old copies are then dropped (sw.js keeps any ssl-<language>-*)
   en: { rows: () => import('../data/en-voice.json'), cache: 'ssl-en-v1', label: 'EN' },
   te: { rows: () => import('../data/te-voice.json'), cache: 'ssl-te-v1', label: 'తె' },
   hi: { rows: () => import('../data/hi-voice.json'), cache: 'ssl-hi-v1', label: 'हि' },
@@ -158,14 +158,16 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const clipOf = (l, p) => { const v = voices[l]; if (!v) return undefined; const t = norm(p); return v.map.get(t) ?? v.patterns.find(([re]) => re.test(t))?.[1]; };
 
 function playClips(urls, texts, onStart, onEnd) {
+  const parts = urls.map((u) => new Audio(u)); // every part starts loading now: no pause mid-line while the next one downloads
   let i = 0; clipEnd = onEnd;
   const next = () => {
-    if (i === urls.length) { clip = null; clipEnd = null; onEnd?.(); return; }
-    const a = new Audio(urls[i++]); clip = a;
+    if (i === parts.length) { clip = null; clipEnd = null; onEnd?.(); return; }
+    const a = parts[i++]; clip = a;
     const go = () => { if (clip === a) next(); }; // ignore clips already stopped or replaced
     a.onended = go;
     // clip not downloaded and no internet: say the rest of the line with the device's voice rather than nothing
     a.onerror = () => { if (clip !== a) return; clip = null; clipEnd = null; sayEnglish(texts.slice(i - 1).join(' '), null, onEnd); };
+    if (a.error) { a.onerror(); return; } // failed while loading ahead, before it had a handler
     a.play().catch((e) => { if (e.name === 'NotAllowedError') go(); }); // load failures arrive as onerror
   };
   next(); onStart?.();
